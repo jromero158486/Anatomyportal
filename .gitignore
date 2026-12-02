@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Datasets and model weights
+data/
+var/
+*.nii
+*.nii.gz
+*.dcm
+*.nrrd
+*.mha
+*.mhd
+*.raw
+*.zip
+*.tar
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Frontend
+node_modules/
+web/dist/
+
+# Local env
+.env
+.env.*
+!.env.example
+web/test-results/
+web/playwright-report/
+*.tsbuildinfo
+web/dist-static/
+var/site/

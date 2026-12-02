@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Marching cubes: WebGPU vs WebGL2 vs CPU</title>
+    <style>
+      body { font: 14px system-ui, sans-serif; margin: 2rem; background: #0b0d12; color: #dde; }
+      table { border-collapse: collapse; margin-top: 1rem; }
+      td, th { padding: 0.25rem 0.75rem; border-bottom: 1px solid #333; text-align: right; }
+      th:first-child, td:first-child { text-align: left; }
+    </style>
+  </head>
+  <body>
+    <h1>Marching cubes benchmark</h1>
+    <p id="status">running…</p>
+    <script type="module" src="/src/bench.ts"></script>
+  </body>
+</html>

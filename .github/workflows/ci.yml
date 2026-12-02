@@ -1,0 +1,61 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv python install 3.11
+      - run: uv sync --frozen --group dev
+      - run: uv run ruff format --check .
+      - run: uv run ruff check .
+      - run: uv run mypy
+      - run: uv run pytest -q --cov=anatomy_portal --cov-report=term
+      - name: synthetic end-to-end (phantom -> validate -> preprocess)
+        run: |
+          uv run anatomy-portal phantom var/ci/raw --axcodes LPS
+          uv run anatomy-portal validate var/ci/raw
+          uv run anatomy-portal preprocess var/ci/raw var/ci/out --spacing 3
+      - name: no medical data tracked
+        run: |
+          if git ls-files | grep -Ei '\.(nii|nii\.gz|dcm|nrrd|mha|zip|tar|pt|pth|onnx)$'; then
+            echo "medical volumes or archives are tracked" && exit 1
+          fi
+  web:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv python install 3.11 && uv sync --frozen
+        working-directory: .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npx tsc -b --noEmit
+      - run: npx vitest run
+      - run: npx vite build
+      - run: npx playwright install --with-deps chromium
+      - name: browser E2E on the synthetic phantom
+        run: npx playwright test
+        env:
+          AP_REQUIRE_WEBGPU: "1"
+      - name: static demo E2E (build:static + export-static, plain file server)
+        run: npm run e2e:static
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-screenshots
+          path: var/shots/
+          if-no-files-found: ignore

@@ -1,0 +1,41 @@
+{
+  "name": "anatomy-portal-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:static": "tsc -b && vite build --mode static --outDir dist-static",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "e2e:static": "playwright test -c playwright.static.config.ts"
+  },
+  "dependencies": {
+    "@cornerstonejs/core": "5.11.7",
+    "@cornerstonejs/labelmap-interpolation": "5.11.7",
+    "@cornerstonejs/nifti-volume-loader": "5.11.7",
+    "@cornerstonejs/tools": "5.11.7",
+    "@kitware/vtk.js": "36.4.1",
+    "nifti-reader-js": "0.6.9",
+    "react": "19.1.10",
+    "react-dom": "19.1.10"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "@types/node": "22.20.5",
+    "@types/react": "19.1.17",
+    "@types/react-dom": "19.1.11",
+    "@vitejs/plugin-react": "5.2.0",
+    "@webgpu/types": "^0.1.66",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vitest": "4.1.12"
+  },
+  "overrides": {
+    "adm-zip": "0.6.1",
+    "fflate": "0.8.3"
+  }
+}

@@ -1,0 +1,138 @@
+# Downloads require approved: true and a --max-mb cap.
+datasets:
+  - id: totalsegmentator_small_v201
+    title: Small subset of TotalSegmentator Dataset (102 CT subjects, 117 structures)
+    version: 2.0.1
+    modality: CT
+    licence: CC-BY-4.0
+    redistributable: true
+    licence_url: https://creativecommons.org/licenses/by/4.0/
+    source_url: https://zenodo.org/records/10047263
+    download_url: https://zenodo.org/records/10047263/files/Totalsegmentator_dataset_small_v201.zip?download=1
+    archive_bytes: 3244617817
+    archive_md5: 6b5524af4b15e6ba06ef2d700c0c73e0  # pragma: allowlist secret
+    layout: totalsegmentator_v2
+    reference: model  # masks are TotalSegmentator outputs
+    citation: >-
+      Wasserthal J. et al. TotalSegmentator: Robust Segmentation of 104 Anatomic Structures in CT
+      Images. Radiology: Artificial Intelligence 2023;5(5):e230024. doi:10.1148/ryai.230024
+    attribution_required: true
+    approved: true
+    default_cases: [s1267, s1233]
+    notes: >-
+      Members are read with HTTP Range requests, so only the selected cases are downloaded
+      (about 30 MB each) instead of the 3.2 GB archive.
+  - id: learn2reg_abdomen_mrct
+    title: Learn2Reg 2021 Abdomen MR-CT (TCIA), same-patient CT and MR with manual labels
+    version: "2021"
+    modality: CT/MR
+    # TCIA collections TCGA-KIRC/KIRP/LIHC, modified by Learn2Reg; TCIA Data Usage Policy applies.
+    licence: CC-BY-3.0
+    redistributable: false
+    licence_url: https://creativecommons.org/licenses/by/3.0/
+    source_url: https://learn2reg.grand-challenge.org/Learn2Reg2021/
+    download_url: https://cloud.imi.uni-luebeck.de/s/DgGZFpTKBEn8PpS/download
+    archive_bytes: 228251820
+    archive_sha256: b467fb32e6fadb37f33729ac09a29bc65c96dfaf8098d2aa61dab0d93d922d15  # pragma: allowlist secret
+    layout: learn2reg_mrct
+    reference: manual
+    citation: >-
+      Hering A. et al. Learn2Reg: comprehensive multi-task medical image registration challenge,
+      dataset and evaluation in the era of deep learning. IEEE TMI 2023. Images from The Cancer
+      Imaging Archive (TCIA) collections TCGA-KIRC, TCGA-KIRP and TCGA-LIHC.
+    attribution_required: true
+    approved: true
+    default_cases: [l2r_0002_ct, l2r_0002_mr, l2r_0004_ct, l2r_0004_mr, l2r_0006_ct, l2r_0006_mr,
+                    l2r_0008_ct, l2r_0008_mr, l2r_0010_ct, l2r_0010_mr, l2r_0012_ct, l2r_0012_mr,
+                    l2r_0014_ct, l2r_0014_mr, l2r_0016_ct, l2r_0016_mr]
+    label_names:
+      1: liver
+      2: spleen
+      3: kidney_right
+      4: kidney_left
+    notes: >-
+      8 patients, each with a CT and a T1 MR resampled by the organisers to one 2 mm 192x160x192
+      grid after affine pre-registration, so the two scans share one grid but are not deformably
+      aligned. Labels (liver, spleen, kidneys) were drawn separately on each modality; label 3 is
+      right and 4 left, checked from RAS centroids (liver side = label 3 side). The left kidney is absent on the CT of
+      0002 and 0004 (TCGA kidney-cancer cohort). The share link ignores Range requests, so the
+      whole archive is downloaded once and read with fetch --from-zip.
+  - id: amos22
+    title: AMOS 2022 abdominal multi-organ benchmark (CT + MRI, 15 manually labelled organs)
+    version: "1.0"
+    modality: CT/MR
+    # Zenodo record says CC BY 4.0, the archive's dataset.json says CC-BY-SA 4.0: use the stricter.
+    licence: CC-BY-SA-4.0
+    redistributable: true
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0/
+    source_url: https://zenodo.org/records/7262581
+    download_url: https://zenodo.org/records/7262581/files/amos22.zip?download=1
+    archive_bytes: 24229915471
+    layout: amos22
+    reference: manual
+    citation: >-
+      Ji Y. et al. AMOS: A Large-Scale Abdominal Multi-Organ Benchmark for Versatile Medical
+      Image Segmentation. NeurIPS 2022 Datasets and Benchmarks. arXiv:2206.08023
+    attribution_required: true
+    approved: true
+    default_cases: [amos_0008, amos_0013, amos_0018, amos_0022, amos_0029,
+                    amos_0032, amos_0034, amos_0040, amos_0041, amos_0051]
+    label_names:
+      1: spleen
+      2: kidney_right
+      3: kidney_left
+      4: gallbladder
+      5: esophagus
+      6: liver
+      7: stomach
+      8: aorta
+      9: inferior_vena_cava
+      10: pancreas
+      11: adrenal_gland_right
+      12: adrenal_gland_left
+      13: duodenum
+      14: urinary_bladder
+    notes: >-
+      Manual reference labels. labelsTs is empty in the archive, so only the Tr/Va
+      splits are labelled; ids >= 500 are MRI. Label 15 (prostate/uterus) has no abdomen.yaml
+      entry. Members are read with HTTP Range requests (about 46 MB per CT case). Training
+      overlap: MONAI wholeBody_ct_segmentation is documented as trained on TotalSegmentator data;
+      the TotalSegmentator README says only "a large part" of its training data is public, so
+      AMOS use in its training is not ruled out.
+  - id: msd_task09_spleen
+    title: Medical Segmentation Decathlon Task09 Spleen
+    version: "2018"
+    modality: CT
+    licence: CC-BY-SA-4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0/
+    source_url: http://medicaldecathlon.com/
+    download_url: https://msd-for-monai.s3-us-west-2.amazonaws.com/Task09_Spleen.tar
+    archive_bytes: 1610352640
+    layout: msd
+    reference: manual
+    citation: Antonelli M. et al. The Medical Segmentation Decathlon. Nat Commun 13, 4128 (2022).
+    attribution_required: true
+    approved: false
+    notes: Single-structure (spleen) alternative; tar archive, no partial download.
+  - id: visible_human_male
+    title: NLM Visible Human Project, male (CT, MRI, cryosections)
+    version: "1994"
+    modality: CT/MR/photo
+    licence: NLM-Terms-and-Conditions
+    licence_url: https://www.nlm.nih.gov/databases/download/terms_and_conditions.html
+    source_url: https://www.nlm.nih.gov/research/visible/visible_human.html
+    download_url: https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Male-Images/INDEX
+    archive_bytes: 15000000000
+    layout: vhp
+    citation: Spitzer V. et al. The Visible Human Male. JAMIA 1996;3(2):118-130.
+    attribution_required: true
+    credit: Courtesy of the U.S. National Library of Medicine
+    redistributable: true
+    approved: true
+    reference: model
+    default_cases: [vhp_m_ct3]
+    notes: >-
+      No licence since July 2019; use is under the NLM Terms and Conditions (credit line required,
+      no implied NLM endorsement, state if redistributed data is not the current version). Only
+      the fresh-CT series 2 block at 0.898 mm / 3 mm (227 slices, ~60 MB) is fetched. No official
+      segmentation labels: reference masks are TotalSegmentator pseudo-labels.

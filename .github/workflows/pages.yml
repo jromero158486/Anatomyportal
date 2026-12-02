@@ -1,0 +1,78 @@
+name: Publish real-data demo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.12"
+          enable-cache: true
+      - uses: actions/cache@v4
+        with:
+          path: var/demo-data
+          key: anatomy-demo-v1-${{ hashFiles('configs/**', 'src/anatomy_portal/demo.py', 'src/anatomy_portal/preprocess.py', 'src/anatomy_portal/mesh.py', 'src/anatomy_portal/geometry.py', 'src/anatomy_portal/validate.py') }}
+          restore-keys: anatomy-demo-v1-
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Prepare real data and build the site
+        run: python3 demo.py --build-only --base "$BASE"
+        env:
+          BASE: ${{ steps.pages.outputs.base_path }}/
+      - name: Viewer tests
+        working-directory: web
+        run: npm test
+      - name: Install Chromium
+        working-directory: web
+        run: npx playwright install --with-deps chromium
+      - name: Test the exported real case under the Pages path
+        working-directory: web
+        run: npm run e2e:static
+        env:
+          AP_DATA: var/demo-data/processed
+          AP_CASE: s1233
+          AP_BASE: ${{ steps.pages.outputs.base_path }}/
+          AP_STATIC_SITE: var/site
+      - name: Preserve the versioned data package
+        uses: actions/upload-artifact@v4
+        with:
+          name: anatomy-demo-v1-s1233
+          path: var/demo-data/packages/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: var/site
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,30 @@
+# Abdominal label map. Names follow TotalSegmentator v2 mask file names.
+name: abdomen
+labels:
+  - {id: 1, name: liver, color: "#a0522d"}
+  - {id: 2, name: spleen, color: "#8b3a62"}
+  - {id: 3, name: kidney_right, color: "#d2691e"}
+  - {id: 4, name: kidney_left, color: "#e9967a"}
+  - {id: 5, name: gallbladder, color: "#6b8e23"}
+  - {id: 6, name: stomach, color: "#f4a460"}
+  - {id: 7, name: pancreas, color: "#ffd700"}
+  - {id: 8, name: adrenal_gland_right, color: "#ff8c00"}
+  - {id: 9, name: adrenal_gland_left, color: "#ffa07a"}
+  - {id: 10, name: aorta, color: "#dc143c"}
+  - {id: 11, name: inferior_vena_cava, color: "#4169e1"}
+  - {id: 12, name: portal_vein_and_splenic_vein, color: "#6a5acd"}
+  - {id: 13, name: duodenum, color: "#ffb6c1"}
+  - {id: 14, name: small_bowel, color: "#ffc0cb"}
+  - {id: 15, name: colon, color: "#deb887"}
+  - {id: 16, name: urinary_bladder, color: "#87ceeb"}
+  - {id: 17, name: esophagus, color: "#cd5c5c"}
+  - {id: 18, name: vertebrae_L1, color: "#f5f5dc"}
+  - {id: 19, name: vertebrae_L2, color: "#eee8cd"}
+  - {id: 20, name: vertebrae_L3, color: "#e6e0c0"}
+  - {id: 21, name: vertebrae_L4, color: "#ddd8b8"}
+  - {id: 22, name: vertebrae_L5, color: "#d5d0b0"}
+  - {id: 23, name: sacrum, color: "#fffacd"}
+  - {id: 24, name: hip_left, color: "#faf0e6"}
+  - {id: 25, name: hip_right, color: "#fdf5e6"}
+  - {id: 26, name: iliopsoas_left, color: "#b22222"}
+  - {id: 27, name: iliopsoas_right, color: "#c04040"}
