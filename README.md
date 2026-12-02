@@ -2,8 +2,8 @@
 
 Anatomy Portal is a browser viewer for studying anatomy in CT and MRI scans.
 
-The demo opens a public CT case from TotalSegmentator. It runs locally or as a
-static site on GitHub Pages.
+The [demo](https://jromero158486.github.io/Anatomyportal/) opens a public CT case
+from TotalSegmentator. It runs locally or as a static site on GitHub Pages.
 
 ![CT slices and organ surfaces in Anatomy Portal](assets/preview.png)
 
@@ -76,10 +76,10 @@ Visitors can draw and download masks in their own browser session. Annotations
 are not shared or saved to GitHub. Model inference and saving to the server
 require the Python backend.
 
-To build for a repository named `anatomy-portal`:
+To build the same site locally:
 
 ```sh
-python demo.py --build-only --base /anatomy-portal/
+python demo.py --build-only --base /Anatomyportal/
 ```
 
 Use your repository name in the base path, or `/` for a site at the domain root.
