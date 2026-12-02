@@ -9,6 +9,7 @@ declare const window: Window & { __ap: {
   meshes: { id: number; name: string; centroid_lps: [number, number, number] }[];
   grid(): { dims: number[]; affine: number[] };
   draft: { voxels: number };
+  draftProfile(): [number, number][][];
   growAt(w: [number, number, number]): void;
 } };
 const CASE = process.env.AP_CASE ?? "phantom";
@@ -60,6 +61,10 @@ test("an annotation downloads with scan geometry and voxel count without an uplo
   await expect.poll(() => page.evaluate(() => window.__ap.draft.voxels)).toBeGreaterThan(0);
   await page.getByRole("button", { name: "Interpolate" }).click();
   await expect.poll(() => page.evaluate(() => window.__ap.busy), { timeout: 120_000 }).toBe(false);
+  await expect.poll(() => page.evaluate(() => {
+    const liveVoxels = window.__ap.draftProfile()[0].reduce((sum, [, count]) => sum + count, 0);
+    return window.__ap.draft.voxels === liveVoxels;
+  })).toBe(true);
   const voxels = await page.evaluate(() => window.__ap.draft.voxels);
   const pending = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download annotation" }).click();
